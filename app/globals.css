@@ -253,7 +253,13 @@ button {
     0 5px 16px rgba(30, 64, 175, 0.08),
     inset 0 1.5px 0 rgba(255, 255, 255, 0.96),
     inset 0 -1px 0 rgba(147, 197, 253, 0.28);
-  transition: border-color 180ms ease, box-shadow 180ms ease, background 180ms ease, transform 180ms ease;
+  transform: translateY(0) scale(1);
+  transform-origin: center center;
+  transition:
+    transform 420ms cubic-bezier(0.2, 0.8, 0.2, 1),
+    border-color 260ms ease,
+    box-shadow 420ms cubic-bezier(0.2, 0.8, 0.2, 1),
+    background 260ms ease;
 }
 
 .home-prompt-card::before {
@@ -282,7 +288,7 @@ button {
 
 .home-prompt-card:focus-within {
   border-color: rgba(96, 165, 250, 0.98);
-  transform: translateY(-1px);
+  transform: translateY(-9px) scale(1.035);
   box-shadow:
     0 26px 64px rgba(37, 99, 235, 0.2),
     0 0 0 1px rgba(147, 197, 253, 0.2),
@@ -338,6 +344,10 @@ button {
 }
 
 @media (max-width: 640px) {
+  .home-prompt-card:focus-within {
+    transform: translateY(-5px) scale(1.015);
+  }
+
   .home-page-shell {
     background:
       radial-gradient(ellipse 100% 35% at 50% -6%, rgba(191, 219, 254, 0.82), transparent 72%),
@@ -364,5 +374,9 @@ button {
   .home-prompt-card,
   .vector-theme-toggle {
     transition: none;
+  }
+
+  .home-prompt-card:focus-within {
+    transform: none;
   }
 }
