@@ -1,10 +1,18 @@
 'use client'
 
+import { useState } from 'react'
 import { useTheme } from 'next-themes'
-import { Moon, Sun } from 'lucide-react'
+import { ChevronDown, Moon, Sun } from 'lucide-react'
+
+const models = [
+  { value: 'claude-haiku', label: 'Claude Haiku 4.5' },
+  { value: 'claude-sonnet', label: 'Claude Sonnet 4.5' },
+  { value: 'opencode-minimax', label: 'MiniMax M3.1 Flash' },
+]
 
 export function SimpleChat() {
   const { resolvedTheme, setTheme } = useTheme()
+  const [selectedModel, setSelectedModel] = useState(models[0].value)
   const isDark = resolvedTheme === 'dark'
 
   return (
@@ -29,6 +37,21 @@ export function SimpleChat() {
             rows={3}
             className="block max-h-48 min-h-24 w-full resize-none bg-transparent px-5 py-4 text-sm outline-none"
           />
+          <div className="prompt-card-toolbar">
+            <label className="model-picker">
+              <span className="sr-only">Select model</span>
+              <select
+                aria-label="Select model"
+                value={selectedModel}
+                onChange={(event) => setSelectedModel(event.target.value)}
+              >
+                {models.map((model) => (
+                  <option key={model.value} value={model.value}>{model.label}</option>
+                ))}
+              </select>
+              <ChevronDown aria-hidden="true" className="model-picker-chevron" />
+            </label>
+          </div>
         </div>
       </section>
     </main>
