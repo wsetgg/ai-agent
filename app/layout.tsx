@@ -3,7 +3,6 @@ import { Geist, Geist_Mono } from 'next/font/google'
 import './globals.css'
 import { Toaster } from '@/components/ui/sonner'
 import { ThemeProvider } from '@/components/theme-provider'
-import { AppLayoutWrapper } from '@/components/app-layout-wrapper'
 import { SessionProvider } from '@/components/auth/session-provider'
 import { JotaiProvider } from '@/components/providers/jotai-provider'
 import { Analytics } from '@vercel/analytics/react'
@@ -21,8 +20,7 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   title: 'Plainvest AI',
-  description:
-    'A private AI coding workspace for building, fixing, and exploring software with multiple coding agents.',
+  description: 'A simple AI chat powered by Anthropic Claude.',
 }
 
 export default function RootLayout({
@@ -36,7 +34,7 @@ export default function RootLayout({
         <JotaiProvider>
           <ThemeProvider attribute="class" defaultTheme="system" enableSystem disableTransitionOnChange>
             <SessionProvider />
-            <AppLayoutWrapper>{children}</AppLayoutWrapper>
+            {children}
             <Toaster />
           </ThemeProvider>
         </JotaiProvider>
