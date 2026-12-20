@@ -2,7 +2,7 @@
 
 import { useState } from 'react'
 import { useTheme } from 'next-themes'
-import { ChevronDown, Moon, Sun } from 'lucide-react'
+import { Check, ChevronDown, Moon, Sun } from 'lucide-react'
 
 const models = [
   { value: 'claude-haiku', label: 'Claude Haiku 4.5' },
@@ -10,10 +10,20 @@ const models = [
   { value: 'opencode-minimax', label: 'MiniMax M3.1 Flash' },
 ]
 
+function AnthropicMark() {
+  return (
+    <svg aria-hidden="true" viewBox="0 0 24 24" className="anthropic-mark">
+      <path d="M12 1.5 14.1 8l6.2-3.4-3.4 6.2 6.6 2.1-6.6 2.1 3.4 6.2-6.2-3.4L12 24l-2.1-6.2-6.2 3.4 3.4-6.2L.5 12.9l6.6-2.1-3.4-6.2L9.9 8 12 1.5Z" fill="currentColor" />
+    </svg>
+  )
+}
+
 export function SimpleChat() {
   const { resolvedTheme, setTheme } = useTheme()
   const [selectedModel, setSelectedModel] = useState(models[0].value)
+  const [modelMenuOpen, setModelMenuOpen] = useState(false)
   const isDark = resolvedTheme === 'dark'
+  const selected = models.find((model) => model.value === selectedModel) ?? models[0]
 
   return (
     <main className="home-page-shell flex min-h-dvh flex-col">
@@ -38,19 +48,41 @@ export function SimpleChat() {
             className="block max-h-48 min-h-24 w-full resize-none bg-transparent px-5 py-4 text-sm outline-none"
           />
           <div className="prompt-card-toolbar">
-            <label className="model-picker">
-              <span className="sr-only">Select model</span>
-              <select
+            <div className="model-picker">
+              {modelMenuOpen && (
+                <div className="model-menu" role="listbox" aria-label="Choose a model">
+                  {models.map((model) => (
+                    <button
+                      key={model.value}
+                      type="button"
+                      role="option"
+                      aria-selected={selectedModel === model.value}
+                      className="model-menu-option"
+                      onClick={() => {
+                        setSelectedModel(model.value)
+                        setModelMenuOpen(false)
+                      }}
+                    >
+                      <AnthropicMark />
+                      <span>{model.label}</span>
+                      {selectedModel === model.value && <Check className="model-menu-check" />}
+                    </button>
+                  ))}
+                </div>
+              )}
+              <button
+                type="button"
+                className="model-picker-trigger"
                 aria-label="Select model"
-                value={selectedModel}
-                onChange={(event) => setSelectedModel(event.target.value)}
+                aria-haspopup="listbox"
+                aria-expanded={modelMenuOpen}
+                onClick={() => setModelMenuOpen((open) => !open)}
               >
-                {models.map((model) => (
-                  <option key={model.value} value={model.value}>{model.label}</option>
-                ))}
-              </select>
-              <ChevronDown aria-hidden="true" className="model-picker-chevron" />
-            </label>
+                <AnthropicMark />
+                <span>{selected.label}</span>
+                <ChevronDown aria-hidden="true" className={`model-picker-chevron ${modelMenuOpen ? 'is-open' : ''}`} />
+              </button>
+            </div>
           </div>
         </div>
       </section>
