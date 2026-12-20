@@ -165,106 +165,129 @@ button {
 }
 
 
+
 .home-page-shell {
   position: relative;
   isolation: isolate;
   overflow: hidden;
-  background:
-    radial-gradient(ellipse 64% 45% at 50% -8%, rgba(191, 219, 254, 0.82), transparent 72%),
-    radial-gradient(ellipse 38% 32% at 98% 82%, rgba(199, 226, 255, 0.74), transparent 75%),
-    radial-gradient(ellipse 34% 30% at 2% 85%, rgba(219, 234, 254, 0.8), transparent 72%),
-    linear-gradient(145deg, #f7fbff 0%, #ffffff 48%, #f1f7ff 100%);
+  min-height: 100dvh;
+  background: #59677f;
 }
 
-.home-page-shell::before {
+.vector-art {
   position: absolute;
-  z-index: 0;
+  z-index: -1;
   inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
   pointer-events: none;
-  content: '';
-  opacity: 0.18;
-  background-image: radial-gradient(rgba(37, 99, 235, 0.38) 0.7px, transparent 0.7px);
-  background-size: 26px 26px;
-  mask-image: linear-gradient(to bottom, #000 0%, transparent 82%);
 }
 
-.home-page-shell > * {
+.vector-art-dark {
+  display: none;
+}
+
+.vector-art-light {
+  display: block;
+}
+
+.dark .vector-art-dark {
+  display: block;
+}
+
+.dark .vector-art-light {
+  display: none;
+}
+
+.home-page-shell > header,
+.home-page-shell > section {
   position: relative;
   z-index: 1;
 }
 
-.home-prompt-card {
-  overflow: hidden;
-  border: 1px solid rgba(191, 219, 254, 0.72);
-  border-radius: 28px;
-  background: linear-gradient(150deg, rgba(255, 255, 255, 0.94), rgba(248, 251, 255, 0.91));
-  box-shadow: 0 38px 100px -48px rgba(37, 99, 235, 0.48), 0 10px 28px -20px rgba(30, 64, 175, 0.38);
-  backdrop-filter: blur(22px);
+.vector-theme-toggle {
+  border: 1px solid rgba(255, 255, 255, 0.58);
+  color: #f8fafc;
+  background: rgba(105, 119, 143, 0.48);
+  box-shadow: 0 0 18px rgba(225, 240, 255, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+  backdrop-filter: blur(14px);
 }
 
-.home-prompt-controls {
-  border-top: 1px solid rgba(191, 219, 254, 0.58);
-  background: linear-gradient(90deg, rgba(239, 246, 255, 0.72), rgba(255, 255, 255, 0.8));
+.vector-theme-toggle:hover {
+  background: rgba(135, 151, 174, 0.64);
+  box-shadow: 0 0 24px rgba(225, 240, 255, 0.2);
+}
+
+.dark .vector-theme-toggle {
+  border-color: rgba(155, 203, 255, 0.72);
+  color: #dceeff;
+  background: rgba(20, 39, 75, 0.72);
+  box-shadow: 0 0 18px rgba(51, 133, 255, 0.32), inset 0 1px 0 rgba(219, 239, 255, 0.22);
+}
+
+.dark .vector-theme-toggle:hover {
+  background: rgba(32, 58, 103, 0.86);
+  box-shadow: 0 0 26px rgba(51, 133, 255, 0.48);
+}
+
+.home-prompt-card {
+  overflow: hidden;
+  border: 1px solid rgba(244, 249, 255, 0.82);
+  border-radius: 22px;
+  background: linear-gradient(145deg, rgba(157, 170, 190, 0.46), rgba(112, 128, 151, 0.54));
+  box-shadow: 0 12px 34px rgba(26, 38, 59, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.48);
+  backdrop-filter: blur(18px);
+  transition: border-color 180ms ease, box-shadow 180ms ease, background 180ms ease;
+}
+
+.home-prompt-card:focus-within {
+  border-color: #ffffff;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.28), 0 0 24px rgba(225, 240, 255, 0.2), 0 14px 38px rgba(26, 38, 59, 0.2);
+}
+
+.home-prompt-card textarea {
+  color: #f8fafc;
+  caret-color: #ffffff;
 }
 
 .home-prompt-card textarea::placeholder {
-  color: #94a3b8;
-}
-
-@media (max-width: 640px) {
-  .home-page-shell {
-    background:
-      radial-gradient(ellipse 100% 35% at 50% -6%, rgba(191, 219, 254, 0.82), transparent 72%),
-      linear-gradient(180deg, #f7fbff 0%, #ffffff 58%, #f2f7ff 100%);
-  }
-
-  .home-prompt-card {
-    border-radius: 24px;
-  }
-}
-
-
-/* Keep browser-native controls in sync with the active theme. */
-:root {
-  color-scheme: light;
-}
-
-.dark {
-  color-scheme: dark;
-}
-
-/* The home screen uses custom gradients, so give it a matching dark palette. */
-.dark .home-page-shell {
-  background:
-    radial-gradient(ellipse 64% 45% at 50% -8%, rgba(30, 58, 138, 0.34), transparent 72%),
-    radial-gradient(ellipse 38% 32% at 98% 82%, rgba(30, 64, 110, 0.28), transparent 75%),
-    radial-gradient(ellipse 34% 30% at 2% 85%, rgba(30, 58, 100, 0.25), transparent 72%),
-    linear-gradient(145deg, #090d16 0%, #111827 48%, #0b1220 100%);
-}
-
-.dark .home-page-shell::before {
-  background-image: radial-gradient(rgba(96, 165, 250, 0.3) 0.7px, transparent 0.7px);
+  color: rgba(241, 245, 249, 0.72);
 }
 
 .dark .home-prompt-card {
-  border-color: rgba(96, 165, 250, 0.24);
-  background: linear-gradient(150deg, rgba(24, 34, 52, 0.96), rgba(15, 23, 42, 0.94));
-  box-shadow: 0 38px 100px -48px rgba(2, 6, 23, 0.9), 0 10px 28px -20px rgba(30, 64, 175, 0.42);
+  border-color: rgba(174, 216, 255, 0.9);
+  background: linear-gradient(145deg, rgba(35, 58, 99, 0.72), rgba(16, 29, 59, 0.84));
+  box-shadow: 0 0 22px rgba(43, 126, 255, 0.22), 0 16px 48px rgba(0, 0, 0, 0.34), inset 0 1px 0 rgba(228, 245, 255, 0.32);
 }
 
-.dark .home-prompt-controls {
-  border-top-color: rgba(96, 165, 250, 0.2);
-  background: linear-gradient(90deg, rgba(30, 41, 59, 0.82), rgba(15, 23, 42, 0.86));
+.dark .home-prompt-card:focus-within {
+  border-color: #e4f6ff;
+  box-shadow: 0 0 0 1px rgba(184, 222, 255, 0.35), 0 0 30px rgba(54, 139, 255, 0.42), 0 18px 52px rgba(0, 0, 0, 0.42);
+}
+
+.dark .home-prompt-card textarea {
+  color: #eff8ff;
+  caret-color: #b9e3ff;
 }
 
 .dark .home-prompt-card textarea::placeholder {
-  color: #94a3b8;
+  color: #9fb8d8;
 }
 
 @media (max-width: 640px) {
-  .dark .home-page-shell {
-    background:
-      radial-gradient(ellipse 100% 35% at 50% -6%, rgba(30, 58, 138, 0.34), transparent 72%),
-      linear-gradient(180deg, #090d16 0%, #111827 58%, #0b1220 100%);
+  .home-prompt-card {
+    border-radius: 19px;
+  }
+
+  .vector-art {
+    object-fit: cover;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home-prompt-card,
+  .vector-theme-toggle {
+    transition: none;
   }
 }
