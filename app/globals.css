@@ -380,3 +380,74 @@ button {
     transform: none;
   }
 }
+
+
+.prompt-card-toolbar {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  min-height: 42px;
+  padding: 0 14px 10px;
+}
+
+.model-picker {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+
+.model-picker select {
+  appearance: none;
+  max-width: 190px;
+  padding: 7px 28px 7px 11px;
+  border: 1px solid rgba(147, 197, 253, 0.48);
+  border-radius: 999px;
+  outline: none;
+  color: #1e3a8a;
+  background: rgba(255, 255, 255, 0.48);
+  font: inherit;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 180ms ease, border-color 180ms ease, box-shadow 180ms ease;
+}
+
+.model-picker select:hover,
+.model-picker select:focus-visible {
+  border-color: rgba(59, 130, 246, 0.75);
+  background: rgba(255, 255, 255, 0.78);
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+}
+
+.model-picker-chevron {
+  position: absolute;
+  right: 9px;
+  width: 12px;
+  height: 12px;
+  pointer-events: none;
+  color: currentColor;
+}
+
+.dark .model-picker select {
+  border-color: rgba(96, 165, 250, 0.42);
+  color: #dbeafe;
+  background: rgba(15, 30, 58, 0.62);
+}
+
+.dark .model-picker select:hover,
+.dark .model-picker select:focus-visible {
+  border-color: rgba(147, 197, 253, 0.82);
+  background: rgba(30, 58, 100, 0.78);
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.16);
+}
+
+.model-picker option {
+  color: #172554;
+  background: #f8fbff;
+}
+
+.dark .model-picker option {
+  color: #dbeafe;
+  background: #111c31;
+}
