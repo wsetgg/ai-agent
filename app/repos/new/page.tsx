@@ -10,6 +10,7 @@ import { RefreshCw, File } from 'lucide-react'
 import { useState, useEffect } from 'react'
 import { toast } from 'sonner'
 import { useRouter, useSearchParams } from 'next/navigation'
+import { Suspense } from 'react'
 import { SharedHeader } from '@/components/shared-header'
 import { useAtomValue } from 'jotai'
 import { sessionAtom } from '@/lib/atoms/session'
@@ -64,7 +65,7 @@ interface Organization {
   avatar_url: string
 }
 
-export default function NewRepoPage() {
+function NewRepoPageContent() {
   const router = useRouter()
   const searchParams = useSearchParams()
   const ownerParam = searchParams.get('owner') || ''
@@ -386,5 +387,14 @@ export default function NewRepoPage() {
         </div>
       </div>
     </div>
+  )
+}
+
+
+export default function NewRepoPage() {
+  return (
+    <Suspense fallback={null}>
+      <NewRepoPageContent />
+    </Suspense>
   )
 }
