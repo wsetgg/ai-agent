@@ -606,3 +606,98 @@ button {
   from { opacity: 0; transform: translateY(-6px) scale(0.97); }
   to { opacity: 1; transform: translateY(0) scale(1); }
 }
+
+
+/* Stronger glass treatment and a clear hover lift for the model control. */
+.model-picker {
+  isolation: isolate;
+}
+
+.model-picker-trigger {
+  position: relative;
+  z-index: 1;
+  border: 1px solid rgba(191, 219, 254, 0.82) !important;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.78), rgba(219, 234, 254, 0.46)) !important;
+  -webkit-backdrop-filter: blur(24px) saturate(190%) !important;
+  backdrop-filter: blur(24px) saturate(190%) !important;
+  box-shadow: 0 8px 22px rgba(37, 99, 235, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.95) !important;
+  transform: translateY(0) scale(1);
+  transition: transform 220ms cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 220ms ease, border-color 220ms ease, background 220ms ease !important;
+}
+
+.model-picker-trigger:hover,
+.model-picker-trigger:focus-visible {
+  transform: translateY(-3px) scale(1.055);
+  border-color: rgba(96, 165, 250, 0.98) !important;
+  box-shadow: 0 14px 30px rgba(37, 99, 235, 0.2), 0 0 0 3px rgba(96, 165, 250, 0.13), inset 0 1px 0 #fff !important;
+}
+
+.model-menu {
+  top: calc(100% + 12px) !important;
+  bottom: auto !important;
+  z-index: 50 !important;
+  padding: 9px !important;
+  border: 1px solid rgba(191, 219, 254, 0.9) !important;
+  border-radius: 20px !important;
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.78), rgba(219, 234, 254, 0.56)) !important;
+  -webkit-backdrop-filter: blur(34px) saturate(190%) !important;
+  backdrop-filter: blur(34px) saturate(190%) !important;
+  box-shadow: 0 22px 52px rgba(30, 64, 175, 0.2), 0 4px 14px rgba(37, 99, 235, 0.1), inset 0 1px 0 rgba(255, 255, 255, 0.98), inset 0 -1px 0 rgba(147, 197, 253, 0.3) !important;
+  transform-origin: top left !important;
+  animation: model-menu-down-in 220ms cubic-bezier(0.16, 1, 0.3, 1) both !important;
+}
+
+.model-menu-option {
+  border-radius: 13px !important;
+  transition: transform 180ms cubic-bezier(0.2, 0.8, 0.2, 1), background 180ms ease, border-color 180ms ease, box-shadow 180ms ease !important;
+}
+
+.model-menu-option:hover,
+.model-menu-option[aria-selected="true"] {
+  transform: translateX(2px) scale(1.025);
+  background: rgba(191, 219, 254, 0.58) !important;
+  border-color: rgba(96, 165, 250, 0.48) !important;
+  box-shadow: 0 5px 14px rgba(37, 99, 235, 0.1), inset 0 1px 0 rgba(255, 255, 255, 0.7);
+}
+
+.dark .model-picker-trigger {
+  border-color: rgba(147, 197, 253, 0.58) !important;
+  color: #eaf2ff !important;
+  background: linear-gradient(135deg, rgba(51, 75, 112, 0.76), rgba(15, 30, 58, 0.68)) !important;
+  box-shadow: 0 9px 24px rgba(0, 0, 0, 0.24), inset 0 1px 0 rgba(219, 234, 254, 0.28) !important;
+}
+
+.dark .model-picker-trigger:hover,
+.dark .model-picker-trigger:focus-visible {
+  border-color: rgba(191, 219, 254, 0.92) !important;
+  background: linear-gradient(135deg, rgba(71, 99, 145, 0.84), rgba(25, 46, 80, 0.82)) !important;
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.32), 0 0 22px rgba(96, 165, 250, 0.2), inset 0 1px 0 rgba(219, 234, 254, 0.38) !important;
+}
+
+.dark .model-menu {
+  border-color: rgba(147, 197, 253, 0.62) !important;
+  background: linear-gradient(145deg, rgba(40, 61, 94, 0.84), rgba(10, 22, 43, 0.82)) !important;
+  -webkit-backdrop-filter: blur(36px) saturate(180%) !important;
+  backdrop-filter: blur(36px) saturate(180%) !important;
+  box-shadow: 0 24px 56px rgba(0, 0, 0, 0.42), 0 0 24px rgba(59, 130, 246, 0.17), inset 0 1px 0 rgba(219, 234, 254, 0.28) !important;
+}
+
+.dark .model-menu-option:hover,
+.dark .model-menu-option[aria-selected="true"] {
+  background: rgba(59, 130, 246, 0.24) !important;
+  border-color: rgba(147, 197, 253, 0.42) !important;
+  box-shadow: 0 5px 16px rgba(0, 0, 0, 0.18), inset 0 1px 0 rgba(219, 234, 254, 0.12);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .model-picker-trigger,
+  .model-menu-option {
+    transition: none !important;
+  }
+
+  .model-picker-trigger:hover,
+  .model-picker-trigger:focus-visible,
+  .model-menu-option:hover {
+    transform: none;
+  }
+}
